@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alex M — Պորտֆոլիո</title>
+<meta name="description" content="Alex M-ի պորտֆոլիո՝ կայքեր, դիզայն և նախագծեր։">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Armenian:wght@400;600&family=Noto+Serif+Armenian:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ԳԼՈՒԽ / HEADER -->
+<header class="site-header">
+  <a class="logo" href="#home">Alex M</a>
+  <nav class="nav" id="nav" aria-label="Հիմնական ընտրացանկ">
+    <button class="nav-close" id="navClose" aria-label="Փակել ընտրացանկը">×</button>
+    <a href="#about">Իմ մասին</a>
+    <a href="#services">Ծառայություններ</a>
+    <a href="#projects">Աշխատանքներ</a>
+    <a href="#reviews">Կարծիքներ</a>
+    <a href="#contact" class="nav-cta">Կապ</a>
+  </nav>
+  <div class="tools">
+    <button id="theme" aria-label="Փոխել թեման">◐</button>
+    <button id="burger" class="burger" aria-label="Բացել ընտրացանկը" aria-expanded="false" aria-controls="nav">☰</button>
+  </div>
+</header>
+<div class="scrim" id="scrim"></div>
+
+<!-- ՄԱՐՄԻՆ / ԿԵՆՏՐՈՆԱԿԱՆ ՄԱՍ -->
+<main>
+  <section class="hero" id="home">
+    <p class="status">Ազատ եմ նոր աշխատանքների համար</p>
+    <h1>Ես Alex-ն եմ։ Ստեղծում եմ կայքեր, որոնք հեշտ է օգտագործել։</h1>
+    <p class="lead">Վեբ դիզայն և կայքերի մշակում՝ գաղափարից մինչև աշխատող կայք։</p>
+    <div class="actions">
+      <a class="btn" href="#projects">Տեսնել աշխատանքները</a>
+      <a class="btn ghost" href="#contact">Գրել ինձ</a>
+    </div>
+  </section>
+
+  <section id="about">
+    <h2>Իմ մասին</h2>
+    <p>Այստեղ կգրես քո մասին 2–3 նախադասություն՝ ով ես, ինչ փորձ ունես և ինչով ես օգնում հաճախորդներին։</p>
+  </section>
+
+  <section id="services">
+    <h2>Ծառայություններ</h2>
+    <div class="grid">
+      <article class="card"><h3>Կայքերի ստեղծում</h3><p>Արագ և հարմար կայքեր հեռախոսի ու համակարգչի համար։</p></article>
+      <article class="card"><h3>UI/UX դիզայն</h3><p>Էկրանների և մակետների նախագծում Figma-ում։</p></article>
+      <article class="card"><h3>Կայքի թարմացում</h3><p>Գոյություն ունեցող կայքի ուղղում, արագացում և նոր էջեր։</p></article>
+    </div>
+  </section>
+
+  <section id="projects">
+    <h2>Աշխատանքներ</h2>
+    <div class="grid">
+      <article class="card"><h3>Նախագիծ 1</h3><p>Կարճ նկարագրություն՝ ինչ էր խնդիրը և ինչ արեցիր։</p><a class="more" data-link="project1" href="#">Բացել նախագիծը</a></article>
+      <article class="card"><h3>Նախագիծ 2</h3><p>Կարճ նկարագրություն՝ ինչ էր խնդիրը և ինչ արեցիր։</p><a class="more" data-link="project2" href="#">Բացել նախագիծը</a></article>
+      <article class="card"><h3>Նախագիծ 3</h3><p>Կարճ նկարագրություն՝ ինչ էր խնդիրը և ինչ արեցիր։</p><a class="more" data-link="project3" href="#">Բացել նախագիծը</a></article>
+    </div>
+  </section>
+
+  <section id="reviews">
+    <h2>Կարծիքներ և հարցեր</h2>
+    <div class="grid">
+      <blockquote class="card"><p>Կարծիքի օրինակ։ Սա կփոխարինես իրական հաճախորդի կարծիքով։</p><footer>Հաճախորդի անուն</footer></blockquote>
+      <blockquote class="card"><p>Երկրորդ օրինակ։ Կարող ես ավելացնել այնքան կարծիք, որքան ունես։</p><footer>Հաճախորդի անուն</footer></blockquote>
+    </div>
+    <form class="form" id="feedback" novalidate>
+      <h3>Թողնել կարծիք, հարց կամ առաջարկ</h3>
+      <label>Անուն<input name="name" required autocomplete="name"></label>
+      <label>Էլ. հասցե<input name="email" type="email" required autocomplete="email"></label>
+      <label>Տեսակ
+        <select name="type"><option>Կարծիք</option><option>Հարց</option><option>Առաջարկ</option></select>
+      </label>
+      <label>Հաղորդագրություն<textarea name="message" rows="4" required></textarea></label>
+      <button class="btn" type="submit">Ուղարկել</button>
+      <p class="note" id="formNote" role="status"></p>
+    </form>
+  </section>
+
+  <section id="contact">
+    <h2>Կապ</h2>
+    <p>Գրիր ինձ, և մենք կքննարկենք քո նախագիծը։</p>
+    <div class="actions">
+      <a class="btn" data-link="email" href="#">Գրել էլ. փոստով</a>
+      <a class="btn ghost" data-link="fiverr" href="#">Fiverr</a>
+      <a class="btn ghost" data-link="github" href="#">GitHub</a>
+    </div>
+  </section>
+</main>
+
+<!-- ՆԵՐՔԵՎԻ ՄԱՍ / FOOTER -->
+<footer class="site-footer">
+  <div class="cols">
+    <div><h4>Էջեր</h4>
+      <a href="#about">Իմ մասին</a><a href="#services">Ծառայություններ</a><a href="#projects">Աշխատանքներ</a><a href="#reviews">Կարծիքներ</a><a href="#contact">Կապ</a></div>
+    <div><h4>Օգտակար կայքեր</h4>
+      <a data-link="github" href="#">GitHub</a><a data-link="figma" href="#">Figma</a><a data-link="fiverr" href="#">Fiverr</a></div>
+    <div><h4>Սոցիալական ցանցեր</h4>
+      <a data-link="instagram" href="#">Instagram</a><a data-link="linkedin" href="#">LinkedIn</a><a data-link="telegram" href="#">Telegram</a></div>
+  </div>
+  <p class="copy">© <span id="year"></span> Alex M։ Բոլոր իրավունքները պահպանված են։</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
