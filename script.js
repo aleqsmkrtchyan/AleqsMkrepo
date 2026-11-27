@@ -7,8 +7,8 @@ const LINKS = {
   fiverr:    "#",
   figma:     "https://www.figma.com",
   instagram: "#",
-  linkedin:  "#",
-  telegram:  "#",
+  linkedin:  "https://www.linkedin.com/in/aleqs-mkrtchyan-35679643a/",
+  telegram:  "https://t.me/mkrtchyan_21",
   project1:  "#",
   project2:  "#",
   project3:  "#"
