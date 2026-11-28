@@ -35,6 +35,7 @@ const nav = document.getElementById("nav"), scrim = document.getElementById("scr
 function menu(open) {
   nav.classList.toggle("open", open);
   scrim.classList.toggle("show", open);
+  document.body.classList.toggle("menu-open", open);
   burger.setAttribute("aria-expanded", open);
 }
 burger.onclick = () => menu(true);
@@ -57,11 +58,37 @@ function tick() {
 }
 if (matchMedia("(prefers-reduced-motion: reduce)").matches) out.textContent = words[0]; else tick();
 
-/* Բաժինների հայտնվելը սքրոլի ժամանակ */
-const io = "IntersectionObserver" in window && new IntersectionObserver(es => es.forEach(e => {
-  if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
-}), { threshold: .12 });
-document.querySelectorAll(".reveal").forEach(el => io ? io.observe(el) : el.classList.add("in"));
+/* Բաժինների անիմացիա սքրոլի ժամանակ */
+(function(){
+  if(!("IntersectionObserver" in window)||matchMedia("(prefers-reduced-motion: reduce)").matches){
+    document.documentElement.classList.remove("js");
+    return;
+  }
+  const map=[
+    [".hero-text > *","up"],[".hero-img","right"],
+    [".tiles .tile","left"],[".about-text > *","up"],
+    [".head",  "up"],[".cards .card","up"],
+    [".tools .label, .tools h2","up"],[".tool","zoom"],[".tools > .pill","up"],
+    [".portfolio .center","up"],[".work:not(.flip) .shot","left"],[".work.flip .shot","right"],[".work:not(.flip) .work-text","right"],[".work.flip .work-text","left"],
+    [".resume .center","up"],[".res-grid > div","up"],[".entry","up"],
+    [".contact-head > *","up"],[".icard","left"],[".form","right"],
+    [".site-footer > *","up"]
+  ];
+  const all=[];
+  map.forEach(function(m){
+    document.querySelectorAll(m[0]).forEach(function(el,i){
+      if(el.classList.contains("rv"))return;
+      el.classList.add("rv");el.dataset.a=m[1];
+      el.style.setProperty("--d",(i%6)*90+"ms");all.push(el);
+    });
+  });
+  const o=new IntersectionObserver(function(es){es.forEach(function(e){
+    if(!e.isIntersecting)return;
+    const el=e.target;o.unobserve(el);el.classList.add("in");
+    setTimeout(function(){el.classList.remove("rv","in")},1300);
+  })},{threshold:.12});
+  all.forEach(function(el){o.observe(el)});
+})();
 
 /* Կապի ձև */
 const form = document.getElementById("feedback"), note = document.getElementById("formNote");
@@ -77,7 +104,13 @@ form.addEventListener("submit", async e => {
       form.reset();
     } catch (err) { note.textContent = "Չստացվեց ուղարկել։ Փորձիր նորից կամ գրիր էլ. փոստով։"; }
   } else {
-    const body = `${d.type}\n\n${d.message}\n\nԱնուն՝ ${d.name}\nԷլ. հասցե՝ ${d.email}\nՀեռախոս՝ ${d.phone || "-"}`;
+    const body = `${d.type}
+
+${d.message}
+
+Անուն՝ ${d.name}
+Էլ. հասցե՝ ${d.email}
+Հեռախոս՝ ${d.phone || "-"}`;
     location.href = `${LINKS.email}?subject=${encodeURIComponent("Պորտֆոլիո՝ " + d.type)}&body=${encodeURIComponent(body)}`;
     note.textContent = "Բացվում է էլ. փոստի ծրագիրը, սեղմիր «Send»։";
   }
