@@ -9,8 +9,8 @@ const LINKS = {
   telegram:  "#",
   cv:        "MyCV/CV_Alex.pdf",   
   blog:      "#",
-  project1:  "#",
-  project2:  "#",
+  project1:  "Naxagcer/Բառարան.html",
+  project2:  "Naxagcer/cyberguard_security_suite.html",
   project3:  "#"
 };
 
