@@ -7,7 +7,7 @@ const LINKS = {
   figma:     "https://www.figma.com",
   instagram: "#",
   telegram:  "#",
-  cv:        "#",   /* CV-ի հղումը կամ ֆայլը, օր.՝ "cv.pdf" */
+  cv:        "MyCV/CV_Alex.pdf",   
   blog:      "#",
   project1:  "#",
   project2:  "#",
