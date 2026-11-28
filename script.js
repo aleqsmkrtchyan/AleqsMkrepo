@@ -1,21 +1,21 @@
-/* ===== ՔՈ ՀՂՈՒՄՆԵՐԸ ՏԵՂԱՓՈԽԻՐ ԱՅՍՏԵՂ =====
-   Փոխարինիր "#"-ը իրական հղումով (օր.՝ "https://github.com/aleqsmkrtchyan").
-   Էլ. հասցեն գրիր "mailto:քո@email.com" տեսքով։ */
+/* ===== ՀՂՈՒՄՆԵՐ. "#"-ը փոխարինիր իրական հղումով (https://... ) ===== */
 const LINKS = {
   email:     "mailto:aleqsm2@gmail.com",
   github:    "https://github.com/aleqsmkrtchyan",
+  linkedin:  "https://www.linkedin.com/in/aleqs-mkrtchyan-35679643a/",
   fiverr:    "#",
   figma:     "https://www.figma.com",
   instagram: "#",
-  linkedin:  "https://www.linkedin.com/in/aleqs-mkrtchyan-35679643a/",
-  telegram:  "https://t.me/mkrtchyan_21",
+  telegram:  "#",
+  cv:        "#",   /* CV-ի հղումը կամ ֆայլը, օր.՝ "cv.pdf" */
+  blog:      "#",
   project1:  "#",
   project2:  "#",
   project3:  "#"
 };
 
-/* Ձևի ուղարկում. տե՛ս https://formspree.io (անվճար), ստեղծիր ձև և այստեղ դիր քո հղումը։
-   Եթե դատարկ է, ձևը կբացի էլ. փոստի ծրագիրը՝ պատրաստ նամակով։ */
+/* Ձևի ուղարկում. Formspree-ի հղումը դիր այստեղ (https://formspree.io/f/...).
+   Դատարկ թողնելու դեպքում կբացվի էլ. փոստի ծրագիրը։ */
 const FORM_ENDPOINT = "";
 
 document.querySelectorAll("[data-link]").forEach(a => {
@@ -43,22 +43,31 @@ scrim.onclick = () => menu(false);
 nav.querySelectorAll("a").forEach(a => a.addEventListener("click", () => menu(false)));
 document.addEventListener("keydown", e => { if (e.key === "Escape") menu(false); });
 
-/* Թեմա (մութ/լուսավոր) */
-const root = document.documentElement;
-try { const t = localStorage.getItem("theme"); if (t) root.dataset.theme = t; } catch (e) {}
-document.getElementById("theme").onclick = () => {
-  const dark = root.dataset.theme
-    ? root.dataset.theme === "dark"
-    : matchMedia("(prefers-color-scheme: dark)").matches;
-  root.dataset.theme = dark ? "light" : "dark";
-  try { localStorage.setItem("theme", root.dataset.theme); } catch (e) {}
-};
+/* Տպվող տեքստի անիմացիա (Hero) */
+const words = ["Ալեքս Մկրտչյան.", "Front-End Developer.", "Automation Specialist."];
+const out = document.getElementById("typed");
+let w = 0, c = 0, del = false;
+function tick() {
+  const word = words[w];
+  out.textContent = word.slice(0, c);
+  if (!del && c === word.length) { del = true; return setTimeout(tick, 1600); }
+  if (del && c === 0) { del = false; w = (w + 1) % words.length; }
+  c += del ? -1 : 1;
+  setTimeout(tick, del ? 45 : 90);
+}
+if (matchMedia("(prefers-reduced-motion: reduce)").matches) out.textContent = words[0]; else tick();
 
-/* Կարծիքների / հարցերի ձև */
+/* Բաժինների հայտնվելը սքրոլի ժամանակ */
+const io = "IntersectionObserver" in window && new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+}), { threshold: .12 });
+document.querySelectorAll(".reveal").forEach(el => io ? io.observe(el) : el.classList.add("in"));
+
+/* Կապի ձև */
 const form = document.getElementById("feedback"), note = document.getElementById("formNote");
 form.addEventListener("submit", async e => {
   e.preventDefault();
-  if (!form.checkValidity()) { note.textContent = "Լրացրու բոլոր դաշտերը ճիշտ։"; return; }
+  if (!form.checkValidity()) { note.textContent = "Լրացրու անունը, էլ. հասցեն և հաղորդագրությունը։"; return; }
   const d = Object.fromEntries(new FormData(form));
   if (FORM_ENDPOINT) {
     try {
@@ -68,7 +77,7 @@ form.addEventListener("submit", async e => {
       form.reset();
     } catch (err) { note.textContent = "Չստացվեց ուղարկել։ Փորձիր նորից կամ գրիր էլ. փոստով։"; }
   } else {
-    const body = `${d.type}\n\n${d.message}\n\nԱնուն՝ ${d.name}\nԷլ. հասցե՝ ${d.email}`;
+    const body = `${d.type}\n\n${d.message}\n\nԱնուն՝ ${d.name}\nԷլ. հասցե՝ ${d.email}\nՀեռախոս՝ ${d.phone || "-"}`;
     location.href = `${LINKS.email}?subject=${encodeURIComponent("Պորտֆոլիո՝ " + d.type)}&body=${encodeURIComponent(body)}`;
     note.textContent = "Բացվում է էլ. փոստի ծրագիրը, սեղմիր «Send»։";
   }

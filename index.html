@@ -3,116 +3,205 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Alex M — Պորտֆոլիո</title>
-<meta name="description" content="Alex M-ի պորտֆոլիո՝ կայքեր, դիզայն և նախագծեր։">
+<title>Ալեքս Մկրտչյան — Front-End Web Developer</title>
+<meta name="description" content="Ալեքս Մկրտչյան՝ Front-End Web Developer, տվյալների հավաքագրում և AI ավտոմատացում։">
+<link rel="icon" type="image/svg+xml" href="favicon_1/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Armenian:wght@400;600&family=Noto+Serif+Armenian:wght@700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Armenian:wght@400;600;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
 
-<!-- ԳԼՈՒԽ / HEADER -->
+<!-- ԳԼՈՒԽ -->
 <header class="site-header">
-  <a class="logo" href="#home">Alex M</a>
+  <a class="logo" href="#home">Alex <span>Mkrtchyan.</span></a>
   <nav class="nav" id="nav" aria-label="Հիմնական ընտրացանկ">
     <button class="nav-close" id="navClose" aria-label="Փակել ընտրացանկը">×</button>
+    <a href="#home">Գլխավոր</a>
     <a href="#about">Իմ մասին</a>
     <a href="#services">Ծառայություններ</a>
-    <a href="#projects">Աշխատանքներ</a>
-    <a href="#reviews">Կարծիքներ</a>
-    <a href="#contact" class="nav-cta">Կապ</a>
+    <a href="#portfolio">Պորտֆոլիո</a>
+    <a data-link="blog" href="#">Բլոգ</a>
+    <a href="#contact">Կապ</a>
+    <a class="pill nav-cv" data-link="cv" href="#">⭳ Ներբեռնել CV</a>
   </nav>
-  <div class="tools">
-    <button id="theme" aria-label="Փոխել թեման">◐</button>
-    <button id="burger" class="burger" aria-label="Բացել ընտրացանկը" aria-expanded="false" aria-controls="nav">☰</button>
-  </div>
+  <button id="burger" class="burger" aria-label="Բացել ընտրացանկը" aria-expanded="false" aria-controls="nav">☰</button>
 </header>
 <div class="scrim" id="scrim"></div>
 
-<!-- ՄԱՐՄԻՆ / ԿԵՆՏՐՈՆԱԿԱՆ ՄԱՍ -->
 <main>
   <section class="hero" id="home">
-    <p class="status">Ազատ եմ նոր աշխատանքների համար</p>
-    <h1>Ես Alex-ն եմ։ Ստեղծում եմ կայքեր, որոնք հեշտ է օգտագործել։</h1>
-    <p class="lead">Վեբ դիզայն և կայքերի մշակում՝ գաղափարից մինչև աշխատող կայք։</p>
-    <div class="actions">
-      <a class="btn" href="#projects">Տեսնել աշխատանքները</a>
-      <a class="btn ghost" href="#contact">Գրել ինձ</a>
+    <div class="hero-text">
+      <h1>ԲԱՐԵՎ, ԵՍ ԵՄ</h1>
+      <h2 class="typed"><span id="typed"></span><i class="caret"></i></h2>
+      <p>Front-End Web Developer | Data Scraping &amp; AI Automation Specialist</p>
+      <div class="row"><a class="pill" href="#contact">Սկսել համագործակցությունը</a><span class="avail">Հասանելի եմ ֆրիլանսի համար</span></div>
+    </div>
+    <div class="hero-img">
+      <img src="images/Alex-nkar.jpg" alt="Ալեքս Մկրտչյանի լուսանկարը">
+      <div class="float award"><i>★</i><span>European University of Armenia<small>ՏՏ, 4-րդ կուրս</small></span></div>
+      <div class="float stat"><i>☺</i><b>3</b><small>Նախագծեր</small></div>
     </div>
   </section>
 
-  <section id="about">
-    <div class="about">
-      <img class="portrait" src="images/Alex-nkar.jpg" alt="Alex M-ի լուսանկարը" width="280" height="280">
+  <section class="about" id="about">
+    <div class="tiles">
+      <div class="col"><img class="tile photo" src="images/Alex-nkar.jpg" alt=""><div class="tile num"><b>4</b><small>ԾԱՌԱՅՈՒԹՅՈՒՆՆԵՐ</small></div></div>
+      <div class="col down"><div class="tile num"><b>3</b><small>ՆԱԽԱԳԾԵՐ</small></div><div class="tile bars" aria-hidden="true"><i></i><i></i><i></i><i></i></div></div>
+    </div>
+    <div class="about-text">
+      <small class="label">ԻՄ ՄԱՍԻՆ</small>
+      <h2>ՈՎ ԵՄ ԵՍ ?</h2>
+      <p>Ես Ալեքսն եմ՝ տեղեկատվական տեխնոլոգիաների ոլորտի մասնագետ և Front-End ծրագրավորող։ Մասնագիտացած եմ արագագործ կայքերի, մինիմալիստական ինտերֆեյսների ստեղծման և տվյալների ավտոմատացված հավաքագրման (Web Scraping) մեջ։ Աշխատանքումս համադրում եմ մաքուր կոդը և ժամանակակից AI գործիքները՝ պատվիրատուներին արդյունավետ և արագ թվային լուծումներ տալու համար։</p>
+      <ul class="info">
+        <li><b>Անուն.</b> Ալեքս Մկրտչյան (Alex Mkrtchyan)</li>
+        <li><b>Ուսում.</b> European University of Armenia, ՏՏ, 4-րդ կուրս</li>
+        <li><b>Դպրոցներ.</b> SyuniCode Academy, Armenian Code Academy</li>
+        <li><b>Էլ. փոստ.</b> aleqsm2@gmail.com</li>
+        <li><b>Լեզու.</b> Հայերեն</li>
+        <li><b>Ֆրիլանս.</b> Հասանելի եմ</li>
+      </ul>
+      <div class="row"><a class="pill" data-link="cv" href="#">⭳ Ներբեռնել CV</a><a class="sq" data-link="github" href="#" aria-label="GitHub">↗</a></div>
+    </div>
+  </section>
+
+  <section class="services" id="services">
+    <div class="head">
+      <h2>ԾԱՌԱՅՈՒԹՅՈՒՆՆԵՐ</h2>
+      <div class="row"><a class="pill" href="#contact">Պատվիրել ծառայություն</a><a class="sq" href="#contact" aria-label="Կապ">↗</a></div>
+    </div>
+    <div class="cards">
+      <article class="card"><i>⌘</i><h3>Վեբ կայքեր և Landing Page</h3><p>Արագ, ժամանակակից կայքերի և լենդինգների մշակում HTML, CSS և JavaScript-ով։</p><a class="pill" href="#contact">Պատվիրել</a></article>
+      <article class="card"><i>▢</i><h3>Ռեսպոնսիվ էջեր</h3><p>Էջեր, որոնք հարմարվում են բոլոր սարքերին՝ մոբայլ և դեսքթոփ։</p><a class="pill" href="#contact">Պատվիրել</a></article>
+      <article class="card"><i>✎</i><h3>Դիզայնից կոդ (Figma)</h3><p>Պատրաստի դիզայն-մակետների ճշգրիտ վերածում մաքուր և օպտիմալացված կոդի։</p><a class="pill" href="#contact">Պատվիրել</a></article>
+      <article class="card"><i>⛁</i><h3>Տվյալների հավաքագրում</h3><p>Կայքերից մեծ ծավալի տվյալների ավտոմատ դուրսբերում՝ Excel, CSV կամ JSON ձևաչափով։</p><a class="pill" href="#contact">Պատվիրել</a></article>
+      <article class="card"><i>✦</i><h3>AI ինտեգրացիա</h3><p>Արհեստական բանականության գործիքների ներդրում վեբ նախագծերում։</p><a class="pill" href="#contact">Պատվիրել</a></article>
+      <article class="card"><i>⟳</i><h3>Պրոցեսների ավտոմատացում</h3><p>Աշխատանքային պրոցեսների ավտոմատացում՝ ժամանակ և ջանք խնայելու համար։</p><a class="pill" href="#contact">Պատվիրել</a></article>
+    </div>
+  </section>
+
+  <section class="tools" id="tools">
+    <small class="label">ԻՄ ՀԱՐՄԱՐ ԳՈՐԾԻՔՆԵՐԸ</small>
+    <h2>Գործիքներ, որոնցով աշխատում եմ</h2>
+    <div class="tool-grid">
+      <div class="tool"><img src="favicon_1/html5.svg" alt="" width="40" height="40"><span>HTML5</span></div>
+      <div class="tool"><img src="favicon_1/css3.svg" alt="" width="40" height="40"><span>CSS3</span></div>
+      <div class="tool"><img src="favicon_1/javascript.svg" alt="" width="40" height="40"><span>JavaScript</span></div>
+      <div class="tool"><img src="favicon_1/figma.svg" alt="" width="40" height="40"><span>Figma</span></div>
+      <div class="tool"><img src="favicon_1/github.svg" alt="" width="40" height="40"><span>GitHub</span></div>
+      <div class="tool"><img src="favicon_1/scraping.svg" alt="" width="40" height="40"><span>Web Scraping</span></div>
+      <div class="tool"><img src="favicon_1/ai.svg" alt="" width="40" height="40"><span>AI</span></div>
+      <div class="tool"><img src="favicon_1/robotics.svg" alt="" width="40" height="40"><span>Robotics</span></div>
+    </div>
+    <a class="pill" data-link="github" href="#">Դիտել բոլորը</a>
+  </section>
+
+  <section class="portfolio" id="portfolio">
+    <div class="center"><small class="label">ՑՈՒՅՑ ԵՄ ՏԱԼԻՍ ԻՄ ԱՇԽԱՏԱՆՔՆԵՐԸ</small><h2>Ընտրյալ աշխատանքներ</h2></div>
+    <div class="work">
+      <div class="shot"><span>CyberGuard</span></div>
+      <div class="work-text"><h3>CyberGuard</h3><p>Կիբերանվտանգության ուսուցողական ինտերակտիվ հավելված՝ գաղտնաբառի ուժգնության իրական ժամանակի ստուգիչով և գիտելիքների թեստով։</p><div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div><a class="pill" data-link="project1" href="#">Տեսնել մանրամասները</a></div>
+    </div>
+    <div class="work flip">
+      <div class="shot"><span>Բառարան</span></div>
+      <div class="work-text"><h3>Բազմալեզու և բարբառային բառարան</h3><p>Թարգմանչական և բացատրական հավելված՝ հոմանիշներով, հականիշներով, ձայնային արտասանությամբ, մոբայլ հարմարեցմամբ և հայերենի բարբառների (Գորիսի, Կապանի) աջակցությամբ։</p><div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Text-to-Speech</span></div><a class="pill" data-link="project2" href="#">Տեսնել մանրամասները</a></div>
+    </div>
+    <div class="work">
+      <div class="shot"><span>Portfolio</span></div>
+      <div class="work-text"><h3>Անձնական պորտֆոլիո (Dark Cyber Edition)</h3><p>Երկլեզու (հայերեն/անգլերեն) մինիմալիստական մուգ թեմայով պորտֆոլիո կայք՝ ստեղծված պատվիրատուների և գործատուների պահանջներին համապատասխան։</p><div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div><a class="pill" data-link="project3" href="#">Տեսնել մանրամասները</a></div>
+    </div>
+  </section>
+
+  <section class="resume" id="resume">
+    <div class="center"><small class="label">ՌԵԶՅՈՒՄԵ</small><h2>Իմ ուղին</h2></div>
+    <div class="res-grid">
       <div>
-        <h2>Իմ մասին</h2>
-        <p>Այստեղ կգրես քո մասին 2–3 նախադասություն՝ ով ես, ինչ փորձ ունես և ինչով ես օգնում հաճախորդներին։</p>
+        <h3>Կրթություն :-</h3>
+        <div class="timeline">
+          <div class="entry"><h4>Տեղեկատվական տեխնոլոգիաներ</h4><small>EUROPEAN UNIVERSITY OF ARMENIA / 4-ՐԴ ԿՈՒՐՍ</small><p>Սովորում եմ համալսարանի տեղեկատվական տեխնոլոգիաների բաժնում։</p></div>
+          <div class="entry"><h4>Ծրագրավորում</h4><small>SYUNICODE ACADEMY</small><p>Ծրագրավորման դպրոց, որտեղ սովորել եմ վեբ ծրագրավորում։</p></div>
+          <div class="entry"><h4>Դասընթացներ</h4><small>ARMENIAN CODE ACADEMY / ԸՆԹԱՑԻԿ</small><p>Մասնակցում եմ դասերին՝ շարունակաբար զարգացնելով հմտություններս։</p></div>
+        </div>
+      </div>
+      <div>
+        <h3>Ուղղություններ :-</h3>
+        <div class="timeline">
+          <div class="entry"><h4>Front-End Web Developer</h4><small>HTML / CSS / JAVASCRIPT</small><p>Ժամանակակից, ռեսպոնսիվ կայքեր և Landing Page-եր, Figma-ից կոդ։</p></div>
+          <div class="entry"><h4>Data Scraping &amp; AI Automation</h4><small>WEB SCRAPING / AI</small><p>Տվյալների ավտոմատ հավաքագրում և AI գործիքների ներդրում։</p></div>
+          <div class="entry"><h4>Ռոբոտաշինություն</h4><small>ՍԱՐՔԱՎՈՐՈՒՄ ԵՎ ԾՐԱԳՐԱՎՈՐՈՒՄ</small><p>Գիտեմ ռոբոտաշինություն, տեխնոլոգիաների սարքավորում և ծրագրավորում։</p></div>
+        </div>
       </div>
     </div>
   </section>
 
-  <section id="services">
-    <h2>Ծառայություններ</h2>
-    <div class="grid">
-      <article class="card"><h3>Կայքերի ստեղծում</h3><p>Արագ և հարմար կայքեր հեռախոսի ու համակարգչի համար։</p></article>
-      <article class="card"><h3>UI/UX դիզայն</h3><p>Էկրանների և մակետների նախագծում Figma-ում։</p></article>
-      <article class="card"><h3>Կայքի թարմացում</h3><p>Գոյություն ունեցող կայքի ուղղում, արագացում և նոր էջեր։</p></article>
+  <section class="contact" id="contact">
+    <div class="contact-head">
+      <div><small class="label">ԿԱՊ ԻՆՁ ՀԵՏ</small><h2>ԳՐԻՐ ԻՆՁ ՀԻՄԱ</h2></div>
+      <p>Դիզայն, կայք, տվյալների հավաքագրում թե խորհրդատվություն՝ գրիր ինձ, և կքննարկենք քո նախագիծը։</p>
     </div>
-  </section>
-
-  <section id="projects">
-    <h2>Աշխատանքներ</h2>
-    <div class="grid">
-      <article class="card"><h3>Նախագիծ 1</h3><p>Կարճ նկարագրություն՝ ինչ էր խնդիրը և ինչ արեցիր։</p><a class="more" data-link="project1" href="#">Բացել նախագիծը</a></article>
-      <article class="card"><h3>Նախագիծ 2</h3><p>Կարճ նկարագրություն՝ ինչ էր խնդիրը և ինչ արեցիր։</p><a class="more" data-link="project2" href="#">Բացել նախագիծը</a></article>
-      <article class="card"><h3>Նախագիծ 3</h3><p>Կարճ նկարագրություն՝ ինչ էր խնդիրը և ինչ արեցիր։</p><a class="more" data-link="project3" href="#">Բացել նախագիծը</a></article>
-    </div>
-  </section>
-
-  <section id="reviews">
-    <h2>Կարծիքներ և հարցեր</h2>
-    <div class="grid">
-      <blockquote class="card"><p>Կարծիքի օրինակ։ Սա կփոխարինես իրական հաճախորդի կարծիքով։</p><footer>Հաճախորդի անուն</footer></blockquote>
-      <blockquote class="card"><p>Երկրորդ օրինակ։ Կարող ես ավելացնել այնքան կարծիք, որքան ունես։</p><footer>Հաճախորդի անուն</footer></blockquote>
-    </div>
-    <form class="form" id="feedback" novalidate>
-      <h3>Թողնել կարծիք, հարց կամ առաջարկ</h3>
-      <label>Անուն<input name="name" required autocomplete="name"></label>
-      <label>Էլ. հասցե<input name="email" type="email" required autocomplete="email"></label>
-      <label>Տեսակ
-        <select name="type"><option>Կարծիք</option><option>Հարց</option><option>Առաջարկ</option></select>
-      </label>
-      <label>Հաղորդագրություն<textarea name="message" rows="4" required></textarea></label>
-      <button class="btn" type="submit">Ուղարկել</button>
-      <p class="note" id="formNote" role="status"></p>
-    </form>
-  </section>
-
-  <section id="contact">
-    <h2>Կապ</h2>
-    <p>Գրիր ինձ, և մենք կքննարկենք քո նախագիծը։</p>
-    <div class="actions">
-      <a class="btn" data-link="email" href="#">Գրել էլ. փոստով</a>
-      <a class="btn ghost" data-link="fiverr" href="#">Fiverr</a>
-      <a class="btn ghost" data-link="github" href="#">GitHub</a>
+    <div class="contact-grid">
+      <div class="info-cards">
+        <a class="icard" data-link="email" href="#"><i>✉</i><span><small>ԳՐԵԼ ԷԼ. ՓՈՍՏՈՎ</small>aleqsm2@gmail.com</span></a>
+        <a class="icard" data-link="linkedin" href="#"><i>in</i><span><small>LINKEDIN</small>Ալեքս Մկրտչյան</span></a>
+        <a class="icard" data-link="github" href="#"><i>⌥</i><span><small>GITHUB</small>aleqsmkrtchyan</span></a>
+      </div>
+      <form class="form" id="feedback" novalidate>
+        <input name="name" placeholder="Անուն" required autocomplete="name">
+        <input name="email" type="email" placeholder="Էլ. հասցե" required autocomplete="email">
+        <input name="phone" placeholder="Հեռախոս" autocomplete="tel">
+        <select name="type" aria-label="Ծառայություն"><option>Ընտրել ծառայությունը</option><option>Վեբ կայք / Landing Page</option><option>Figma → կոդ</option><option>Տվյալների հավաքագրում</option><option>AI և ավտոմատացում</option><option>Կարծիք / հարց / առաջարկ</option></select>
+        <textarea class="wide" name="message" rows="4" placeholder="Հաղորդագրություն" required></textarea>
+        <button class="pill wide" type="submit">ՈՒՂԱՐԿԵԼ</button>
+        <p class="note wide" id="formNote" role="status"></p>
+      </form>
     </div>
   </section>
 </main>
 
-<!-- ՆԵՐՔԵՎԻ ՄԱՍ / FOOTER -->
+<!-- ՆԵՐՔԵՎԻ ՄԱՍ -->
 <footer class="site-footer">
-  <div class="cols">
-    <div><h4>Էջեր</h4>
-      <a href="#about">Իմ մասին</a><a href="#services">Ծառայություններ</a><a href="#projects">Աշխատանքներ</a><a href="#reviews">Կարծիքներ</a><a href="#contact">Կապ</a></div>
-    <div><h4>Օգտակար կայքեր</h4>
-      <a data-link="github" href="#">GitHub</a><a data-link="figma" href="#">Figma</a><a data-link="fiverr" href="#">Fiverr</a></div>
-    <div><h4>Սոցիալական ցանցեր</h4>
-      <a data-link="instagram" href="#">Instagram</a><a data-link="linkedin" href="#">LinkedIn</a><a data-link="telegram" href="#">Telegram</a></div>
+  <a class="logo big" href="#home"><span class="r">Alex</span> Mkrtchyan.</a>
+  <div class="f-contacts">
+    <a data-link="email" href="#"><i>✉</i><span>Գրիր ինձ<b>aleqsm2@gmail.com</b></span></a>
+    <a data-link="linkedin" href="#"><i>in</i><span>LinkedIn<b>Ալեքս Մկրտչյան</b></span></a>
   </div>
-  <p class="copy">© <span id="year"></span> Alex M։ Բոլոր իրավունքները պահպանված են։</p>
+  <p class="copy">© <span id="year"></span> Ալեքս Մկրտչյան։ Բոլոր իրավունքները պահպանված են։</p>
+  <p class="f-links"><a data-link="github" href="#">GitHub</a><a data-link="fiverr" href="#">Fiverr</a><a data-link="instagram" href="#">Instagram</a><a data-link="telegram" href="#">Telegram</a></p>
 </footer>
+<a class="totop" href="#home" aria-label="Վերև">^</a>
 
 <script src="script.js"></script>
+<script>
+/* Բաժինների անիմացիա սքրոլի ժամանակ (գործում է script.js-ից անկախ) */
+(function(){
+  if(!("IntersectionObserver" in window)||matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.remove("js");return}
+  var map=[
+    [".hero-text > *","up"],[".hero-img","right"],
+    [".tiles .tile","left"],[".about-text > *","up"],
+    [".head",  "up"],[".cards .card","up"],
+    [".tools .label, .tools h2","up"],[".tool","zoom"],[".tools > .pill","up"],
+    [".portfolio .center","up"],[".work:not(.flip) .shot","left"],[".work.flip .shot","right"],[".work:not(.flip) .work-text","right"],[".work.flip .work-text","left"],
+    [".resume .center","up"],[".res-grid > div","up"],[".entry","up"],
+    [".contact-head > *","up"],[".icard","left"],[".form","right"],
+    [".site-footer > *","up"]
+  ];
+  var all=[];
+  map.forEach(function(m){
+    document.querySelectorAll(m[0]).forEach(function(el,i){
+      if(el.classList.contains("rv"))return;
+      el.classList.add("rv");el.dataset.a=m[1];
+      el.style.setProperty("--d",(i%6)*90+"ms");all.push(el);
+    });
+  });
+  var o=new IntersectionObserver(function(es){es.forEach(function(e){
+    if(!e.isIntersecting)return;
+    var el=e.target;o.unobserve(el);el.classList.add("in");
+    setTimeout(function(){el.classList.remove("rv","in")},1300);   /* որ hover էֆեկտները նորից աշխատեն */
+  })},{threshold:.12});
+  all.forEach(function(el){o.observe(el)});
+})();
+</script>
 </body>
 </html>
