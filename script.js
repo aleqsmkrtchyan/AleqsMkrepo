@@ -22,7 +22,10 @@ document.querySelectorAll("[data-link]").forEach(a => {
   const url = LINKS[a.dataset.link];
   if (url && url !== "#") {
     a.href = url;
-    if (url.startsWith("http")) { a.target = "_blank"; a.rel = "noopener"; }
+    if (url.startsWith("http") || a.dataset.link === "cv") {
+      a.target = "_blank";
+      a.rel = "noopener";
+    }
   } else {
     a.addEventListener("click", e => e.preventDefault());
     a.title = "Հղումը դեռ չի ավելացվել";
