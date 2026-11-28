@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="hy" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberGuard — Ավտոմատ անվտանգության ստուգում</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Fira Code -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        cyber: {
+                            bg: '#090d16',
+                            card: '#111827',
+                            border: '#1f293d',
+                            cyan: '#06b6d4',
+                            emerald: '#10b981',
+                            rose: '#f43f5e',
+                            amber: '#f59e0b'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['Fira Code', 'monospace']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #090d16;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(6, 182, 212, 0.08) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(16, 185, 129, 0.05) 0px, transparent 50%);
+            color: #f3f4f6;
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+        }
+
+        .glass-card {
+            background: rgba(17, 24, 39, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .glass-card:hover {
+            border-color: rgba(6, 182, 212, 0.3);
+        }
+
+        .neon-glow {
+            box-shadow: 0 0 20px rgba(6, 182, 212, 0.25);
+        }
+
+        .pulse-live {
+            box-shadow: 0 0 10px #10b981;
+            animation: pulse-ring 2s infinite;
+        }
+
+        @keyframes pulse-ring {
+            0% { transform: scale(0.95); opacity: 0.8; }
+            50% { transform: scale(1.1); opacity: 1; }
+            100% { transform: scale(0.95); opacity: 0.8; }
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #090d16;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1f293d;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #06b6d4;
+        }
+    </style>
+</head>
+<body class="antialiased text-slate-200 pb-12">
+
+    <!-- Top Navigation / Header Container -->
+    <header class="sticky top-0 z-50 glass-card border-b border-slate-800/80 mb-8 bg-slate-950/80">
+        <div class="max-w-6xl mx-auto px-4 py-4 flex flex-col md:flex-row items-center justify-between gap-4">
+            
+            <!-- Logo & Brand Info -->
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-500 to-emerald-500 flex items-center justify-center text-slate-950 text-xl font-black shadow-lg shadow-cyan-500/20">
+                    ◈
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <h1 class="text-xl font-bold tracking-tight text-white flex items-center gap-2">
+                            CyberGuard
+                        </h1>
+                        <span class="px-2 py-0.5 text-[10px] font-bold tracking-wider uppercase bg-cyan-500/10 text-cyan-400 border border-cyan-500/30 rounded-md">
+                            CYBER SECURITY
+                        </span>
+                    </div>
+                    <p class="text-xs text-slate-400 flex items-center gap-2 mt-0.5">
+                        Ավտոմատ անվտանգության ստուգում
+                        <span class="inline-flex items-center text-emerald-400 text-[11px] font-medium bg-emerald-950/50 px-2 py-0.5 rounded-full border border-emerald-800/40">
+                            <span class="w-2 h-2 rounded-full bg-emerald-400 pulse-live mr-1.5 inline-block"></span>
+                            ● LIVE
+                        </span>
+                    </p>
+                </div>
+            </div>
+
+            <!-- Header Live Summary Widgets -->
+            <div class="flex items-center gap-3 w-full md:w-auto justify-end">
+                <!-- Card 1: Password Status -->
+                <div class="glass-card px-4 py-2 rounded-xl flex items-center gap-3 border border-slate-800 min-w-[150px]">
+                    <div class="w-8 h-8 rounded-lg bg-slate-800/80 flex items-center justify-center text-cyan-400">
+                        <i class="fa-solid fa-key text-sm"></i>
+                    </div>
+                    <div>
+                        <span class="text-[11px] text-slate-400 block font-medium">Գաղտնաբառ</span>
+                        <span id="header-pwd-status" class="text-sm font-semibold text-slate-400 transition-colors duration-300">
+                            —
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Card 2: Quiz Score -->
+                <div class="glass-card px-4 py-2 rounded-xl flex items-center gap-3 border border-slate-800 min-w-[140px]">
+                    <div class="w-8 h-8 rounded-lg bg-slate-800/80 flex items-center justify-center text-emerald-400">
+                        <i class="fa-solid fa-trophy text-sm"></i>
+                    </div>
+                    <div>
+                        <span class="text-[11px] text-slate-400 block font-medium">Թեստի միավոր</span>
+                        <span id="header-quiz-score" class="text-sm font-bold text-white transition-all duration-300">
+                            0/5
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </header>
+
+    <!-- Main Content Layout -->
+    <main class="max-w-6xl mx-auto px-4 grid grid-cols-1 lg:grid-cols-12 gap-8">
+
+        <!-- LEFT COLUMN: Password Strength Checker (Section 1) -->
+        <section class="lg:col-span-6 space-y-6">
+            <div class="glass-card rounded-2xl p-6 relative overflow-hidden">
+                <!-- Glowing decorative backdrop element -->
+                <div class="absolute -right-16 -top-16 w-32 h-32 bg-cyan-500/10 rounded-full blur-2xl pointer-events-none"></div>
+
+                <div class="flex items-center justify-between mb-5">
+                    <h2 class="text-lg font-bold text-white flex items-center gap-2">
+                        <span>🔐</span> Գաղտնաբառի ստուգում
+                    </h2>
+                    <span id="pwd-badge" class="px-3 py-1 rounded-full text-xs font-semibold bg-slate-800 text-slate-400 border border-slate-700 transition-colors duration-300">
+                        Սպասում է մուտքագրման
+                    </span>
+                </div>
+
+                <!-- Password Input Box & Controls -->
+                <div class="space-y-4">
+                    <div class="relative">
+                        <input 
+                            type="password" 
+                            id="password-input" 
+                            placeholder="Մուտքագրեք գաղտնաբառը..."
+                            autocomplete="off"
+                            class="w-full bg-slate-900/90 border border-slate-700 focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/20 text-white rounded-xl py-3.5 pl-4 pr-24 font-mono text-sm transition-all duration-200 outline-none"
+                        >
+                        <div class="absolute right-2 top-1/2 -translate-y-1/2 flex items-center gap-1">
+                            <!-- Toggle Visibility Button -->
+                            <button 
+                                type="button"
+                                id="toggle-pwd-btn"
+                                title="Ցույց տալ/Թաքցնել"
+                                class="p-2 text-slate-400 hover:text-cyan-400 transition-colors rounded-lg hover:bg-slate-800"
+                            >
+                                <i class="fa-regular fa-eye" id="pwd-eye-icon"></i>
+                            </button>
+                            <!-- Clear Input Button -->
+                            <button 
+                                type="button"
+                                id="clear-pwd-btn"
+                                title="Մաքրել"
+                                class="p-2 text-slate-500 hover:text-rose-400 transition-colors rounded-lg hover:bg-slate-800"
+                            >
+                                <i class="fa-solid fa-xmark"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Generate Strong Password Button -->
+                    <div class="flex gap-2">
+                        <button 
+                            type="button" 
+                            id="generate-pwd-btn"
+                            class="w-full py-2.5 px-4 bg-slate-800/80 hover:bg-slate-800 border border-slate-700/80 hover:border-cyan-500/40 text-slate-200 text-xs font-semibold rounded-xl transition-all duration-200 flex items-center justify-center gap-2 group"
+                        >
+                            <i class="fa-solid fa-wand-magic-sparkles text-cyan-400 group-hover:rotate-12 transition-transform"></i>
+                            Գեներացնել ուժեղ գաղտնաբառ
+                        </button>
+                        <button 
+                            type="button" 
+                            id="copy-pwd-btn"
+                            title="Պատճենել գաղտնաբառը"
+                            class="py-2.5 px-3.5 bg-slate-800/80 hover:bg-slate-800 border border-slate-700 text-slate-300 hover:text-cyan-400 text-xs font-semibold rounded-xl transition-all duration-200 hidden"
+                        >
+                            <i class="fa-regular fa-copy"></i>
+                        </button>
+                    </div>
+
+                    <!-- Password Strength Meter Bar -->
+                    <div class="space-y-1.5 pt-1">
+                        <div class="flex justify-between items-center text-xs">
+                            <span class="text-slate-400">Ամրություն:</span>
+                            <span id="strength-percent" class="font-mono text-cyan-400">0%</span>
+                        </div>
+                        <div class="h-2 w-full bg-slate-900 rounded-full overflow-hidden border border-slate-800">
+                            <div id="strength-bar" class="h-full w-0 transition-all duration-300 rounded-full bg-rose-500"></div>
+                        </div>
+                    </div>
+
+                    <!-- Checklist Criteria -->
+                    <div class="pt-2 space-y-2">
+                        <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">Պահանջներ</p>
+                        
+                        <div id="rule-length" class="flex items-center gap-3 p-2.5 rounded-xl bg-slate-900/50 border border-slate-800/60 transition-colors">
+                            <span class="status-icon w-5 h-5 rounded-full flex items-center justify-center text-xs font-bold text-slate-500 bg-slate-800">○</span>
+                            <span class="text-xs font-medium text-slate-300">12 կամ ավելի նիշ</span>
+                        </div>
+
+                        <div id="rule-casing" class="flex items-center gap-3 p-2.5 rounded-xl bg-slate-900/50 border border-slate-800/60 transition-colors">
+                            <span class="status-icon w-5 h-5 rounded-full flex items-center justify-center text-xs font-bold text-slate-500 bg-slate-800">○</span>
+                            <span class="text-xs font-medium text-slate-300">Մեծատառ և փոքրատառ</span>
+                        </div>
+
+                        <div id="rule-number" class="flex items-center gap-3 p-2.5 rounded-xl bg-slate-900/50 border border-slate-800/60 transition-colors">
+                            <span class="status-icon w-5 h-5 rounded-full flex items-center justify-center text-xs font-bold text-slate-500 bg-slate-800">○</span>
+                            <span class="text-xs font-medium text-slate-300">Առնվազն մեկ թիվ</span>
+                        </div>
+
+                        <div id="rule-symbol" class="flex items-center gap-3 p-2.5 rounded-xl bg-slate-900/50 border border-slate-800/60 transition-colors">
+                            <span class="status-icon w-5 h-5 rounded-full flex items-center justify-center text-xs font-bold text-slate-500 bg-slate-800">○</span>
+                            <span class="text-xs font-medium text-slate-300">Հատուկ նշան</span>
+                        </div>
+
+                        <div id="rule-spaces" class="flex items-center gap-3 p-2.5 rounded-xl bg-slate-900/50 border border-slate-800/60 transition-colors">
+                            <span class="status-icon w-5 h-5 rounded-full flex items-center justify-center text-xs font-bold text-slate-500 bg-slate-800">○</span>
+                            <span class="text-xs font-medium text-slate-300">Բացատներ չկան</span>
+                        </div>
+                    </div>
+
+                    <!-- Security Disclaimer -->
+                    <div class="mt-4 p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-300 text-xs flex items-start gap-2.5">
+                        <i class="fa-solid fa-shield-cat text-sm mt-0.5 shrink-0 text-amber-400"></i>
+                        <span>Մի՛ գրիր իրական գաղտնաբառ։ Ստուգումը կատարվում է միայն այս էջում։</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Cybersecurity Tips Box -->
+            <div class="glass-card rounded-2xl p-5 border border-slate-800">
+                <h3 class="text-sm font-bold text-slate-200 flex items-center gap-2 mb-3">
+                    <i class="fa-solid fa-lightbulb text-cyan-400"></i>
+                    Անվտանգության արագ խորհուրդ
+                </h3>
+                <p class="text-xs text-slate-400 leading-relaxed">
+                    Օգտագործեք **Password Manager** (գաղտնաբառերի կառավարիչ) յուրաքանչյուր կայքի համար բարդ ու եզակի գաղտնաբառեր պահպանելու համար: Երբեք մի կրկնեք նույն գաղտնաբառը տարբեր հաշիվներում:
+                </p>
+            </div>
+        </section>
+
+        <!-- RIGHT COLUMN: Cybersecurity Quiz (Section 2) -->
+        <section class="lg:col-span-6 space-y-6">
+            <div class="glass-card rounded-2xl p-6 relative">
+                
+                <!-- Quiz Header & Progress Bar -->
+                <div class="space-y-3 mb-6 pb-4 border-b border-slate-800">
+                    <div class="flex items-center justify-between">
+                        <h2 class="text-lg font-bold text-white flex items-center gap-2">
+                            <span>🛡️</span> Կիբեռանվտանգության թեստ
+                        </h2>
+                        <div class="flex items-center gap-2">
+                            <span id="quiz-progress-text" class="text-xs font-semibold text-slate-400">
+                                Հարցեր՝ 0/5
+                            </span>
+                            <span id="quiz-percent-text" class="text-xs font-mono font-bold text-emerald-400">
+                                0%
+                            </span>
+                        </div>
+                    </div>
+                    <!-- Quiz Progress Bar -->
+                    <div class="h-1.5 w-full bg-slate-900 rounded-full overflow-hidden border border-slate-800">
+                        <div id="quiz-progress-bar" class="h-full w-0 bg-gradient-to-r from-cyan-500 to-emerald-400 transition-all duration-300"></div>
+                    </div>
+                </div>
+
+                <!-- Questions Container -->
+                <div id="quiz-questions-container" class="space-y-6">
+
+                    <!-- QUESTION 1 -->
+                    <div class="question-card space-y-3" data-qindex="0">
+                        <p class="text-sm font-semibold text-white">1. Ի՞նչ է ֆիշինգը։</p>
+                        <div class="options-group space-y-2">
+                            <button data-opt="A" class="quiz-opt w-full text-left p-3 rounded-xl bg-slate-900/60 border border-slate-800 text-xs font-medium text-slate-300 hover:bg-slate-800 hover:border-slate-700 transition-all duration-200 flex items-center justify-between">
+                                <span>A. Համակարգչի արագացում</span>
+                                <i class="fa-regular fa-circle text-slate-600 opt-icon"></i>
+                            </button>
+                            <button data-opt="B" class="quiz-opt w-full text-left p-3 rounded-xl bg-slate-900/60 border border-slate-800 text-xs font-medium text-slate-300 hover:bg-slate-800 hover:border-slate-700 transition-all duration-200 flex items-center justify-between">
+                                <span>B. Կեղծ հաղորդագրությամբ տվյալներ գողանալու փորձ</span>
+                                <i class="fa-regular fa-circle text-slate-600 opt-icon"></i>
+                            </button>
+                            <button data-opt="C" class="quiz-opt w-full text-left p-3 rounded-xl bg-slate-900/60 border border-slate-800 text-xs font-medium text-slate-300 hover:bg-slate-800 hover:border-slate-700 transition-all duration-200 flex items-center justify-between">
+                                <span>C. Ֆայլերի պահպանում</span>
+                                <i class="fa-regular fa-circle text-slate-600 opt-icon"></i>
+                            </button>
+                        </div>
+                        <p class="hint-text text-[11px] text-slate-500 italic px-1 transition-colors">
+                            Նշիր պատասխանը՝ արդյունքը տեսնելու համար։
+                        </p>
+                    </div>
+
+                    <!-- QUESTION 2 -->
+                    <div class="question-card space-y-3" data-qindex="1">
+                        <p class="text-sm font-semibold text-white">2. Ո՞ր գաղտնաբառն է ավելի անվտանգ։</p>
+                        <div class="options-group space-y-2">
+                            <button data-opt="A" class="quiz-opt w-full text-left p-3 rounded-xl bg-slate-900/60 border border-slate-800 text-xs font-medium text-slate-300 hover:bg-slate-800 hover:border-slate-700 transition-all duration-200 flex items-center justify-between">
+                                <span>A. 12345678</span>
+                                <i class="fa-regular fa-circle text-slate-600 opt-icon"></i>
+                            </button>
+                            <button data-opt="B" class="quiz-opt w-full text-left p-3 rounded-xl bg-slate-900/60 border border-slate-800 text-xs font-medium text-slate-300 hover:bg-slate-800 hover:border-slate-700 transition-all duration-200 flex items-center justify-between">
+                                <span>B. Անուն և ծննդյան թիվ</span>
+                                <i class="fa-regular fa-circle text-slate-600 opt-icon"></i>
+                            </button>
+                            <button data-opt="C" class="quiz-opt w-full text-left p-3 rounded-xl bg-slate-900/60 border border-slate-800 text-xs font-medium text-slate-300 hover:bg-slate-800 hover:border-slate-700 transition-all duration-200 flex items-center justify-between">
+                                <span>C. Երկար և եզակի գաղտնաբառ՝ տարբեր նիշերով</span>
+                                <i class="fa-regular fa-circle text-slate-600 opt-icon"></i>
+                            </button>
+                        </div>
+                        <p class="hint-text text-[11px] text-slate-500 italic px-1 transition-colors">
+                            Նշիր պատասխանը՝ արդյունքը տեսնելու համար։
+                        </p>
+                    </div>
+
+                    <!-- QUESTION 3 -->
+                    <div class="question-card space-y-3" data-qindex="2">
+                        <p class="text-sm font-semibold text-white">3. Կասկածելի հղում ստանալիս ի՞նչ անել։</p>
+                        <div class="options-group space-y-2">
+                            <button data-opt="A" class="quiz-opt w-full text-left p-3 rounded-xl bg-slate-900/60 border border-slate-800 text-xs font-medium text-slate-300 hover:bg-slate-800 hover:border-slate-700 transition-all duration-200 flex items-center justify-between">
+                                <span>A. Անմիջապես բացել</span>
+                                <i class="fa-regular fa-circle text-slate-600 opt-icon"></i>
+                            </button>
+                            <button data-opt="B" class="quiz-opt w-full text-left p-3 rounded-xl bg-slate-900/60 border border-slate-800 text-xs font-medium text-slate-300 hover:bg-slate-800 hover:border-slate-700 transition-all duration-200 flex items-center justify-between">
+                                <span>B. Չբացել և ստուգել ուղարկողին</span>
+                                <i class="fa-regular fa-circle text-slate-600 opt-icon"></i>
+                            </button>
+                            <button data-opt="C" class="quiz-opt w-full text-left p-3 rounded-xl bg-slate-900/60 border border-slate-800 text-xs font-medium text-slate-300 hover:bg-slate-800 hover:border-slate-700 transition-all duration-200 flex items-center justify-between">
+                                <span>C. Ուղարկել ընկերներին</span>
+                                <i class="fa-regular fa-circle text-slate-600 opt-icon"></i>
+                            </button>
+                        </div>
+                        <p class="hint-text text-[11px] text-slate-500 italic px-1 transition-colors">
+                            Նշիր պատասխանը՝ արդյունքը տեսնելու համար։
+                        </p>
+                    </div>
+
+                    <!-- QUESTION 4 -->
+                    <div class="question-card space-y-3" data-qindex="3">
+                        <p class="text-sm font-semibold text-white">4. Ի՞նչ է տալիս 2FA-ն։</p>
+                        <div class="options-group space-y-2">
+                            <button data-opt="A" class="quiz-opt w-full text-left p-3 rounded-xl bg-slate-900/60 border border-slate-800 text-xs font-medium text-slate-300 hover:bg-slate-800 hover:border-slate-700 transition-all duration-200 flex items-center justify-between">
+                                <span>A. Պաշտպանության լրացուցիչ շերտ</span>
+                                <i class="fa-regular fa-circle text-slate-600 opt-icon"></i>
+                            </button>
+                            <button data-opt="B" class="quiz-opt w-full text-left p-3 rounded-xl bg-slate-900/60 border border-slate-800 text-xs font-medium text-slate-300 hover:bg-slate-800 hover:border-slate-700 transition-all duration-200 flex items-center justify-between">
+                                <span>B. Արագ ինտերնետ</span>
+                                <i class="fa-regular fa-circle text-slate-600 opt-icon"></i>
+                            </button>
+                            <button data-opt="C" class="quiz-opt w-full text-left p-3 rounded-xl bg-slate-900/60 border border-slate-800 text-xs font-medium text-slate-300 hover:bg-slate-800 hover:border-slate-700 transition-all duration-200 flex items-center justify-between">
+                                <span>C. Ավտոմատ վիրուսազերծում</span>
+                                <i class="fa-regular fa-circle text-slate-600 opt-icon"></i>
+                            </button>
+                        </div>
+                        <p class="hint-text text-[11px] text-slate-500 italic px-1 transition-colors">
+                            Նշիր պատասխանը՝ արդյունքը տեսնելու համար։
+                        </p>
+                    </div>
+
+                    <!-- QUESTION 5 -->
+                    <div class="question-card space-y-3" data-qindex="4">
+                        <p class="text-sm font-semibold text-white">5. Ինչո՞ւ նույն գաղտնաբառը չօգտագործել բոլոր կայքերում։</p>
+                        <div class="options-group space-y-2">
+                            <button data-opt="A" class="quiz-opt w-full text-left p-3 rounded-xl bg-slate-900/60 border border-slate-800 text-xs font-medium text-slate-300 hover:bg-slate-800 hover:border-slate-700 transition-all duration-200 flex items-center justify-between">
+                                <span>A. Որովհետև երկար է</span>
+                                <i class="fa-regular fa-circle text-slate-600 opt-icon"></i>
+                            </button>
+                            <button data-opt="B" class="quiz-opt w-full text-left p-3 rounded-xl bg-slate-900/60 border border-slate-800 text-xs font-medium text-slate-300 hover:bg-slate-800 hover:border-slate-700 transition-all duration-200 flex items-center justify-between">
+                                <span>B. Մեկ արտահոսքը կարող է վտանգել բոլոր հաշիվները</span>
+                                <i class="fa-regular fa-circle text-slate-600 opt-icon"></i>
+                            </button>
+                            <button data-opt="C" class="quiz-opt w-full text-left p-3 rounded-xl bg-slate-900/60 border border-slate-800 text-xs font-medium text-slate-300 hover:bg-slate-800 hover:border-slate-700 transition-all duration-200 flex items-center justify-between">
+                                <span>C. Որովհետև արգելված է</span>
+                                <i class="fa-regular fa-circle text-slate-600 opt-icon"></i>
+                            </button>
+                        </div>
+                        <p class="hint-text text-[11px] text-slate-500 italic px-1 transition-colors">
+                            Նշիր պատասխանը՝ արդյունքը տեսնելու համար։
+                        </p>
+                    </div>
+
+                </div>
+
+                <!-- Quiz Bottom Info & Reset Panel -->
+                <div id="quiz-footer-status" class="mt-8 pt-4 border-t border-slate-800">
+                    <div class="p-4 rounded-xl bg-slate-900/80 border border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4">
+                        <div class="text-center sm:text-left space-y-0.5">
+                            <p id="quiz-footer-title" class="text-xs font-bold text-slate-200">
+                                Պատասխանիր հարցերին՝ արդյունքը տեսնելու համար
+                            </p>
+                            <p id="quiz-footer-subtitle" class="text-[11px] text-slate-400">
+                                Արդյունքը թարմացվում է յուրաքանչյուր ընտրությունից հետո։
+                            </p>
+                        </div>
+                        <button 
+                            id="reset-quiz-btn"
+                            class="px-4 py-2 bg-slate-800 hover:bg-slate-700 border border-slate-700 text-cyan-400 text-xs font-semibold rounded-xl transition-all duration-200 hidden shrink-0 flex items-center gap-2"
+                        >
+                            <i class="fa-solid fa-rotate-right"></i>
+                            Վերսկսել թեստը
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="max-w-6xl mx-auto px-4 mt-12 text-center text-xs text-slate-500">
+        <p>CyberGuard — Կիբեռանվտանգության ուսուցողական հարթակ © 2026</p>
+    </footer>
+
+    <!-- Notification Toast Container -->
+    <div id="toast" class="fixed bottom-6 right-6 translate-y-16 opacity-0 pointer-events-none transition-all duration-300 glass-card px-4 py-3 rounded-xl border border-cyan-500/40 text-cyan-300 text-xs font-medium flex items-center gap-2 shadow-xl z-50">
+        <i class="fa-solid fa-circle-check text-emerald-400"></i>
+        <span id="toast-msg">Գործողությունը կատարված է:</span>
+    </div>
+
+    <!-- JavaScript Logic -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            /* ========================================================
+               1. PASSWORD STRENGTH CHECKER LOGIC
+               ======================================================== */
+            const pwdInput = document.getElementById('password-input');
+            const togglePwdBtn = document.getElementById('toggle-pwd-btn');
+            const pwdEyeIcon = document.getElementById('pwd-eye-icon');
+            const clearPwdBtn = document.getElementById('clear-pwd-btn');
+            const generatePwdBtn = document.getElementById('generate-pwd-btn');
+            const copyPwdBtn = document.getElementById('copy-pwd-btn');
+
+            const pwdBadge = document.getElementById('pwd-badge');
+            const strengthBar = document.getElementById('strength-bar');
+            const strengthPercent = document.getElementById('strength-percent');
+            const headerPwdStatus = document.getElementById('header-pwd-status');
+
+            const ruleLength = document.getElementById('rule-length');
+            const ruleCasing = document.getElementById('rule-casing');
+            const ruleNumber = document.getElementById('rule-number');
+            const ruleSymbol = document.getElementById('rule-symbol');
+            const ruleSpaces = document.getElementById('rule-spaces');
+
+            // Toggle show/hide password
+            togglePwdBtn.addEventListener('click', () => {
+                const isPassword = pwdInput.type === 'password';
+                pwdInput.type = isPassword ? 'text' : 'password';
+                pwdEyeIcon.className = isPassword ? 'fa-regular fa-eye-slash' : 'fa-regular fa-eye';
+            });
+
+            // Clear password field
+            clearPwdBtn.addEventListener('click', () => {
+                pwdInput.value = '';
+                evaluatePassword('');
+            });
+
+            // Generate strong password
+            generatePwdBtn.addEventListener('click', () => {
+                const generated = createStrongPassword();
+                pwdInput.value = generated;
+                pwdInput.type = 'text';
+                pwdEyeIcon.className = 'fa-regular fa-eye-slash';
+                evaluatePassword(generated);
+                showToast("Ուժեղ գաղտնաբառը գեներացված է:");
+            });
+
+            // Copy generated password to clipboard
+            copyPwdBtn.addEventListener('click', () => {
+                if (!pwdInput.value) return;
+                copyToClipboard(pwdInput.value);
+                showToast("Գաղտնաբառը պատճենվեց:");
+            });
+
+            pwdInput.addEventListener('input', (e) => {
+                evaluatePassword(e.target.value);
+            });
+
+            function evaluatePassword(pwd) {
+                if (pwd.length > 0) {
+                    copyPwdBtn.classList.remove('hidden');
+                } else {
+                    copyPwdBtn.classList.add('hidden');
+                }
+
+                // Check rules
+                const hasMinLength = pwd.length >= 12;
+                const hasUpper = /[A-Z]/.test(pwd) || /[Ա-Ֆ]/.test(pwd);
+                const hasLower = /[a-z]/.test(pwd) || /[ա-ֆ]/.test(pwd);
+                const hasCasing = hasUpper && hasLower;
+                const hasNumber = /[0-9]/.test(pwd);
+                const hasSymbol = /[^A-Za-z0-9\s]/.test(pwd);
+                const noSpaces = pwd.length > 0 && !/\s/.test(pwd);
+
+                // Update Rule UIs
+                updateRuleUI(ruleLength, hasMinLength);
+                updateRuleUI(ruleCasing, hasCasing);
+                updateRuleUI(ruleNumber, hasNumber);
+                updateRuleUI(ruleSymbol, hasSymbol);
+                updateRuleUI(ruleSpaces, noSpaces);
+
+                if (pwd.length === 0) {
+                    pwdBadge.textContent = "Սպասում է մուտքագրման";
+                    pwdBadge.className = "px-3 py-1 rounded-full text-xs font-semibold bg-slate-800 text-slate-400 border border-slate-700";
+                    strengthBar.style.width = '0%';
+                    strengthPercent.textContent = '0%';
+                    headerPwdStatus.textContent = "—";
+                    headerPwdStatus.className = "text-sm font-semibold text-slate-400";
+                    return;
+                }
+
+                // Calculate Score
+                let score = 0;
+                if (hasMinLength) score += 25;
+                if (hasCasing) score += 20;
+                if (hasNumber) score += 20;
+                if (hasSymbol) score += 25;
+                if (noSpaces) score += 10;
+
+                // Additional bonus for length > 16
+                if (pwd.length >= 16) score = Math.min(100, score + 10);
+
+                strengthPercent.textContent = `${score}%`;
+                strengthBar.style.width = `${score}%`;
+
+                let label = "";
+                let colorClass = "";
+                let barBg = "";
+
+                if (score < 40) {
+                    label = "Շատ թույլ";
+                    colorClass = "bg-rose-500/20 text-rose-400 border-rose-500/30";
+                    barBg = "bg-rose-500";
+                } else if (score < 60) {
+                    label = "Թույլ";
+                    colorClass = "bg-amber-500/20 text-amber-400 border-amber-500/30";
+                    barBg = "bg-amber-500";
+                } else if (score < 80) {
+                    label = "Միջին";
+                    colorClass = "bg-yellow-500/20 text-yellow-300 border-yellow-500/30";
+                    barBg = "bg-yellow-500";
+                } else if (score < 95) {
+                    label = "Ուժեղ";
+                    colorClass = "bg-emerald-500/20 text-emerald-400 border-emerald-500/30";
+                    barBg = "bg-emerald-500";
+                } else {
+                    label = "Գերազանց";
+                    colorClass = "bg-cyan-500/20 text-cyan-300 border-cyan-500/30";
+                    barBg = "bg-cyan-400";
+                }
+
+                pwdBadge.textContent = label;
+                pwdBadge.className = `px-3 py-1 rounded-full text-xs font-semibold border ${colorClass} transition-colors duration-300`;
+                strengthBar.className = `h-full transition-all duration-300 rounded-full ${barBg}`;
+
+                headerPwdStatus.textContent = label;
+                headerPwdStatus.className = `text-sm font-bold transition-colors duration-300 ${colorClass.split(' ')[1]}`;
+            }
+
+            function updateRuleUI(element, isMet) {
+                const icon = element.querySelector('.status-icon');
+                if (isMet) {
+                    element.classList.remove('bg-slate-900/50', 'border-slate-800/60');
+                    element.classList.add('bg-emerald-950/30', 'border-emerald-800/40');
+                    icon.textContent = '✓';
+                    icon.className = 'status-icon w-5 h-5 rounded-full flex items-center justify-center text-xs font-bold text-slate-950 bg-emerald-400';
+                } else {
+                    element.classList.remove('bg-emerald-950/30', 'border-emerald-800/40');
+                    element.classList.add('bg-slate-900/50', 'border-slate-800/60');
+                    icon.textContent = '○';
+                    icon.className = 'status-icon w-5 h-5 rounded-full flex items-center justify-center text-xs font-bold text-slate-500 bg-slate-800';
+                }
+            }
+
+            function createStrongPassword() {
+                const chars = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*()_+-=";
+                let pwd = "";
+                // Guarantee at least one of each type
+                const lowers = "abcdefghijklmnopqrstuvwxyz";
+                const uppers = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+                const nums = "0123456789";
+                const syms = "!@#$%^&*()_+-=";
+
+                pwd += lowers[Math.floor(Math.random() * lowers.length)];
+                pwd += uppers[Math.floor(Math.random() * uppers.length)];
+                pwd += nums[Math.floor(Math.random() * nums.length)];
+                pwd += syms[Math.floor(Math.random() * syms.length)];
+
+                for (let i = 4; i < 16; i++) {
+                    pwd += chars[Math.floor(Math.random() * chars.length)];
+                }
+                // Shuffle password
+                return pwd.split('').sort(() => 0.5 - Math.random()).join('');
+            }
+
+
+            /* ========================================================
+               2. CYBERSECURITY QUIZ LOGIC
+               ======================================================== */
+            const correctAnswers = {
+                0: { opt: 'B', expl: 'Ճիշտ է։ Ֆիշինգը կեղծ հաղորդագրությունների միջոցով անձնական տվյալներ կորզելու փորձ է։' },
+                1: { opt: 'C', expl: 'Ճիշտ է։ Երկար, տարբեր նիշեր պարունակող և եզակի գաղտնաբառը ամենաանվտանգն է։' },
+                2: { opt: 'B', expl: 'Ճիշտ է։ Կասկածելի հղումները չպետք է բացել, այլ անհրաժեշտ է ստուգել ուղարկողի իսկությունը։' },
+                3: { opt: 'A', expl: 'Ճիշտ է։ 2FA (երկգործոն աուտենտիֆիկացիան) ապահովում է պաշտպանության լրացուցիչ շերտ։' },
+                4: { opt: 'B', expl: 'Ճիշտ է։ Մեկ կայքի արտահոսքի դեպքում չարագործները կարող են մուտք գործել ձեր բոլոր հաշիվները։' }
+            };
+
+            const userAnswers = {}; // qIndex -> selectedOpt
+            const qCards = document.querySelectorAll('.question-card');
+            const quizProgressText = document.getElementById('quiz-progress-text');
+            const quizPercentText = document.getElementById('quiz-percent-text');
+            const quizProgressBar = document.getElementById('quiz-progress-bar');
+            const headerQuizScore = document.getElementById('header-quiz-score');
+
+            const quizFooterTitle = document.getElementById('quiz-footer-title');
+            const quizFooterSubtitle = document.getElementById('quiz-footer-subtitle');
+            const resetQuizBtn = document.getElementById('reset-quiz-btn');
+
+            qCards.forEach((card) => {
+                const qIndex = parseInt(card.getAttribute('data-qindex'));
+                const options = card.querySelectorAll('.quiz-opt');
+
+                options.forEach((optBtn) => {
+                    optBtn.addEventListener('click', () => {
+                        // Prevent re-answering if already answered
+                        if (userAnswers.hasOwnProperty(qIndex)) return;
+
+                        const selectedOpt = optBtn.getAttribute('data-opt');
+                        userAnswers[qIndex] = selectedOpt;
+
+                        // Evaluate this question
+                        const isCorrect = selectedOpt === correctAnswers[qIndex].opt;
+                        const hintText = card.querySelector('.hint-text');
+
+                        // Disable all buttons in this question
+                        options.forEach((b) => {
+                            b.disabled = true;
+                            b.classList.remove('hover:bg-slate-800', 'hover:border-slate-700');
+                            b.classList.add('cursor-not-allowed', 'opacity-80');
+                        });
+
+                        // Style selected option & correct option
+                        options.forEach((b) => {
+                            const bOpt = b.getAttribute('data-opt');
+                            const icon = b.querySelector('.opt-icon');
+
+                            if (bOpt === correctAnswers[qIndex].opt) {
+                                b.classList.remove('bg-slate-900/60', 'border-slate-800', 'opacity-80');
+                                b.classList.add('bg-emerald-950/60', 'border-emerald-500/80', 'text-emerald-200');
+                                icon.className = 'fa-solid fa-circle-check text-emerald-400 text-sm';
+                            } else if (bOpt === selectedOpt && !isCorrect) {
+                                b.classList.remove('bg-slate-900/60', 'border-slate-800', 'opacity-80');
+                                b.classList.add('bg-rose-950/60', 'border-rose-500/80', 'text-rose-200');
+                                icon.className = 'fa-solid fa-circle-xmark text-rose-400 text-sm';
+                            }
+                        });
+
+                        // Set feedback text
+                        if (isCorrect) {
+                            hintText.textContent = `✓ ${correctAnswers[qIndex].expl}`;
+                            hintText.className = 'hint-text text-[11px] font-medium text-emerald-400 px-1';
+                        } else {
+                            hintText.textContent = `✗ Սխալ պատասխան: Ճիշտ տարբերակն է ${correctAnswers[qIndex].opt}-ն:`;
+                            hintText.className = 'hint-text text-[11px] font-medium text-rose-400 px-1';
+                        }
+
+                        updateQuizStats();
+                    });
+                });
+            });
+
+            function updateQuizStats() {
+                const answeredCount = Object.keys(userAnswers).length;
+                let correctCount = 0;
+
+                Object.keys(userAnswers).forEach((idx) => {
+                    if (userAnswers[idx] === correctAnswers[idx].opt) {
+                        correctCount++;
+                    }
+                });
+
+                // Update UI elements
+                quizProgressText.textContent = `Հարցեր՝ ${answeredCount}/5`;
+                const percent = Math.round((answeredCount / 5) * 100);
+                quizPercentText.textContent = `${percent}%`;
+                quizProgressBar.style.width = `${percent}%`;
+
+                // Live score update
+                headerQuizScore.textContent = `${correctCount}/5`;
+
+                // Update Quiz Footer Status
+                if (answeredCount < 5) {
+                    quizFooterTitle.textContent = `Պատասխանված է ${answeredCount} / 5 հարց: (Միավոր՝ ${correctCount})`;
+                    quizFooterSubtitle.textContent = "Արդյունքը թարմացվում է յուրաքանչյուր ընտրությունից հետո։";
+                    resetQuizBtn.classList.add('hidden');
+                } else {
+                    // All 5 answered
+                    resetQuizBtn.classList.remove('hidden');
+
+                    let feedbackMsg = "";
+                    if (correctCount === 5) {
+                        feedbackMsg = "🎉 Գերազանց արդյունք: Դուք ունեք կիբեռանվտանգության բարձր գիտելիքներ:";
+                        quizFooterTitle.className = "text-xs font-bold text-emerald-400";
+                    } else if (correctCount >= 3) {
+                        feedbackMsg = "👍 Լավ արդյունք: Դուք տիրապետում եք հիմնական կանոններին:";
+                        quizFooterTitle.className = "text-xs font-bold text-cyan-400";
+                    } else {
+                        feedbackMsg = "⚠️ Ուշադրություն: Խորհուրդ է տրվում ավելի մանրամասն ուսումնասիրել անվտանգության կանոնները:";
+                        quizFooterTitle.className = "text-xs font-bold text-amber-400";
+                    }
+
+                    quizFooterTitle.textContent = `Ավարտված է! Արդյունք՝ ${correctCount}/5`;
+                    quizFooterSubtitle.textContent = feedbackMsg;
+                }
+            }
+
+            // Reset Quiz Logic
+            resetQuizBtn.addEventListener('click', () => {
+                // Clear state
+                for (let key in userAnswers) {
+                    delete userAnswers[key];
+                }
+
+                qCards.forEach((card) => {
+                    const options = card.querySelectorAll('.quiz-opt');
+                    const hintText = card.querySelector('.hint-text');
+
+                    hintText.textContent = "Նշիր պատասխանը՝ արդյունքը տեսնելու համար։";
+                    hintText.className = "hint-text text-[11px] text-slate-500 italic px-1 transition-colors";
+
+                    options.forEach((b) => {
+                        b.disabled = false;
+                        b.className = "quiz-opt w-full text-left p-3 rounded-xl bg-slate-900/60 border border-slate-800 text-xs font-medium text-slate-300 hover:bg-slate-800 hover:border-slate-700 transition-all duration-200 flex items-center justify-between cursor-pointer";
+                        const icon = b.querySelector('.opt-icon');
+                        icon.className = "fa-regular fa-circle text-slate-600 opt-icon";
+                    });
+                });
+
+                quizFooterTitle.className = "text-xs font-bold text-slate-200";
+                quizFooterTitle.textContent = "Պատասխանիր հարցերին՝ արդյունքը տեսնելու համար";
+                quizFooterSubtitle.textContent = "Արդյունքը թարմացվում է յուրաքանչյուր ընտրությունից հետո։";
+                resetQuizBtn.classList.add('hidden');
+
+                updateQuizStats();
+                showToast("Թեստը վերսկսված է:");
+            });
+
+            /* Helper functions */
+            function showToast(msg) {
+                const toast = document.getElementById('toast');
+                const toastMsg = document.getElementById('toast-msg');
+                toastMsg.textContent = msg;
+                toast.classList.remove('translate-y-16', 'opacity-0', 'pointer-events-none');
+                
+                setTimeout(() => {
+                    toast.classList.add('translate-y-16', 'opacity-0', 'pointer-events-none');
+                }, 2500);
+            }
+
+            function copyToClipboard(text) {
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(text);
+                } else {
+                    const textArea = document.createElement("textarea");
+                    textArea.value = text;
+                    document.body.appendChild(textArea);
+                    textArea.select();
+                    try {
+                        document.execCommand('copy');
+                    } catch (err) {}
+                    document.body.removeChild(textArea);
+                }
+            }
+
+        });
+    </script>
+</body>
+</html>
